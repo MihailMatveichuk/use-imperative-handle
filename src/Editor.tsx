@@ -1,5 +1,7 @@
 import { useImperativeHandle, useRef, useState, type Ref } from "react";
 
+import { FileComparison } from "./FileComparison";
+
 export type EditorHandle = {
   focus(): void;
   selectAll(): void;
@@ -34,6 +36,15 @@ function Editor({ ref, value, onChange }: EditorProps) {
 }
 
 export function EditorDemo() {
+  return (
+    <>
+      <FileComparison />
+      <DocumentDemo />
+    </>
+  );
+}
+
+function DocumentDemo() {
   const editor = useRef<EditorHandle>(null);
   const [text, setText] = useState("Выделите эту строку из родительского компонента.");
   const [action, setAction] = useState("Команды ещё не вызывались");

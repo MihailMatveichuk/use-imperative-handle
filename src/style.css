@@ -22,3 +22,22 @@ output { background: #17243b; color: #91efda; font: 1rem/1.55 monospace; border-
 .pair div:first-child { background: #fff1dc }
 strong { display: block; font-size: 1.5rem }
 .pair strong { font: bold 2.4rem/1.5 monospace }
+
+.comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem }
+.comparison fieldset { margin: 0; min-width: 0; border: 1px solid #c9d2dd; border-radius: .8rem; padding: 1rem }
+.comparison legend { font-weight: 650; font-size: .95rem; padding: 0 .3rem; overflow-wrap: anywhere }
+.comparison p, .hint { margin-bottom: .9rem; font-size: .91rem }
+.comparison p { margin: 0 }
+.file-field { display: flex; margin: .8rem 0; align-items: center }
+.file-field input { min-width: 0; flex: 1; padding: .6rem; font: 1rem monospace; border: 1px solid #97a5bc; border-radius: .4rem }
+.file-field span { font: 1rem monospace; padding: .6rem .4rem; background: #e6ecf4 }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .8rem; color: #b6f7e6; background: #17243b; border-radius: .55rem; font: .9rem/1.5 monospace }
+.comparison pre { min-height: 7rem }
+.explanation { background: #e3f6f1; border-radius: .6rem; margin-block: 1rem }
+.explanation p { margin: 0; padding: 1rem; color: #144f4b }
+summary { cursor: pointer; color: #12655e; font-weight: 600 }
+.actions button[aria-pressed=false] { background: white; color: #22334b; border-color: #c9d2dd }
+@media (max-width: 720px) {
+  .comparison { grid-template-columns: 1fr }
+  .comparison pre { min-height: auto }
+}

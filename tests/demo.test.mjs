@@ -21,7 +21,23 @@ test("Контракт ref в браузере", async t => {
       const fits = async () => assert(await page.evaluate(() =>
         document.documentElement.scrollWidth <= window.innerWidth));
 
-      const field = page.getByRole("textbox");
+      for (const separate of [false, true]) {
+        if (separate) await click("2 · .pdf отдельно");
+        assert.equal(await page.getByRole("group", { name: /useImperativeHandle/ }).count(), 2);
+        for (const [index, group] of (await page.getByRole("group", { name: /useImperativeHandle/ }).all()).entries()) {
+          const input = group.getByRole("textbox");
+          await group.getByRole("button", { name: "Выделить имя" }).click();
+          const selection = await input.evaluate(node =>
+            node.value.slice(node.selectionStart, node.selectionEnd));
+          const broken = separate && index === 0;
+          assert.equal(selection, broken ? "report" : "report.final");
+          await page.keyboard.type("draft");
+          const suffix = separate ? await group.locator(".file-field span").innerText() : "";
+          assert.equal((await input.inputValue()) + suffix, broken ? "draft.final.pdf" : "draft.pdf");
+        }
+        await fits();
+      }
+      const field = page.getByRole("textbox", { name: "Текст документа" });
       await field.fill("React");
       await click("focus()");
       assert(await field.evaluate(node => node === document.activeElement));
